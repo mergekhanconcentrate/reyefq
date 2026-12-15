@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "blog_name": "RegimeBench-Open Research & Posts",
+  "authors": [
+    "Thomas",
+    "Sean"
+  ],
+  "posts": [
+    {
+      "slug": "introducing-regimebench-open",
+      "href": "posts/introducing-regimebench-open.html",
+      "title": "Introducing RegimeBench-Open: Design, Measurement, and Early Leaderboard Archetypes",
+      "subtitle": "What RegimeBench-Open measures across 24/7 Crypto and Tokenized US Stocks, how its physics labels and anti-contamination barrier work, and how non-LLM algorithms, LLMs, and agent harnesses implement winning strategies.",
+      "date": "2026-12-08",
+      "authors": ["Thomas", "Sean"],
+      "read_time": "5 min read",
+      "category": "Introduction",
+      "tags": ["replay-v1", "live-commit", "regime-tax-v2", "archetypes"],
+      "featured": true,
+      "status": "published",
+      "key_stat": "55.33 GBDT · 85.0% CF Codex",
+      "summary": "Overview of our dual-mode anti-contamination design, six verification pillars, and how Walk-Forward GBDT, EWMA-Markov, Open Harnesses, Zero-Shot/Fair LLMs, and upcoming fine-tuned models perform on Replay-v1."
+    },
+    {
+      "slug": "market-climate-for-ai-traders",
+      "href": "posts/market-climate-for-ai-traders.html",
+      "title": "Market Climate for AI Traders: From Hyperliquid & Tokenized Stocks to Strategy Fit",
+      "subtitle": "Why 24/7 crypto and stock perpetuals need a continuously growing regime climate layer — and how regime classification upgrades real trading strategies.",
+      "date": "2026-12-08",
+      "authors": ["Thomas", "Sean"],
+      "read_time": "4 min read",
+      "category": "Vision & Playbooks",
+      "tags": ["hyperliquid", "stock-perps", "qqq", "commodities", "strategy-fit"],
+      "featured": false,
+      "status": "published",
+      "key_stat": "+71.3% DD Reduction · +4.83 Session Lift",
+      "summary": "Why we start with 24/7 Crypto and HIP-3 Tokenized US Stocks ahead of indices (QQQ) and commodities, plus two concrete strategy scenarios (passive TWAP/grid in sideways regimes and de-risking vs. pairs switching around macro/earnings catalysts)."
+    }
+  ]
+}

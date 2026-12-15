@@ -1,0 +1,95 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research &amp; Posts — RegimeBench-Open</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/regimebench-favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16x16.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon-180x180.png" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <meta property="og:image" content="https://actionable-world.github.io/RegimeBench-Open/assets/brand/regimebench-social-card-1280x640.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://actionable-world.github.io/RegimeBench-Open/assets/brand/regimebench-social-card-1280x640.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="research" data-base="">
+  <header id="site-header"></header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Editorial &amp; Release Notes</span>
+      </div>
+      <h1 style="font-size:38px;">Research &amp; Posts</h1>
+      <p>Two core technical posts covering RegimeBench-Open architecture, leaderboard player implementations, and 24/7 market-climate strategy fitting.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="index.html">Leaderboard →</a>
+        <a class="btn" href="https://github.com/Actionable-World/RegimeBench-Open/blob/main/docs/editorial/editorial-plan-and-post-templates.md" target="_blank" rel="noopener">Editorial Templates ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section">
+    <div class="cards-2" id="posts-grid" style="margin-top:0;">
+      <div class="card muted">Loading articles...</div>
+    </div>
+
+    <section class="section prose" id="release-cadence" style="padding-bottom:0;">
+      <h2>Citation</h2>
+      <pre>@software{thomas_sean_2026_regimebench_open,
+  title   = {RegimeBench-Open: A Contamination-Resistant Benchmark for Probabilistic Market Regime Forecasting Across Crypto and Tokenized Equities},
+  author  = {Thomas and Sean},
+  year    = {2026},
+  url     = {https://github.com/Actionable-World/RegimeBench-Open},
+  license = {Apache-2.0}
+}</pre>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="nav.js"></script>
+  <script>
+    (function initResearchHub() {
+      const gridEl = document.getElementById("posts-grid");
+      fetch("data/posts.json")
+        .then((r) => r.json())
+        .then((d) => {
+          const posts = (d.posts || []).filter((p) => p.status === "published");
+          if (!gridEl) return;
+          gridEl.innerHTML = posts
+            .map(
+              (p) => `
+              <a href="${p.href}" class="post-card" style="text-decoration:none;color:inherit;">
+                <div>
+                  <div class="post-meta-row">
+                    <span class="post-cat">${p.category}</span>
+                    <span>${p.date}</span>
+                    <span>· ${p.read_time}</span>
+                    <span>· ${(p.authors || []).join(" &amp; ")}</span>
+                  </div>
+                  <h3>${p.title}</h3>
+                  <p class="muted" style="font-size:13.5px;margin:0 0 12px;">${p.summary}</p>
+                </div>
+                <div>
+                  <div class="post-tags" style="margin-bottom:12px;">${(p.tags || []).map((t) => `<span class="tag-chip">#${t}</span>`).join("")}</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;">
+                    <span class="mono" style="color:var(--accent);font-weight:600;">${p.key_stat}</span>
+                    <span style="font-weight:600;color:var(--accent);">Read Post →</span>
+                  </div>
+                </div>
+              </a>`
+            )
+            .join("");
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methodology — RegimeBench-Open</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/regimebench-favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16x16.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon-180x180.png" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <meta property="og:image" content="https://actionable-world.github.io/RegimeBench-Open/assets/brand/regimebench-social-card-1280x640.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://actionable-world.github.io/RegimeBench-Open/assets/brand/regimebench-social-card-1280x640.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="methodology" data-base="">
+  <header id="site-header"></header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span>Specification · regime-tax-v2</span></div>
+      <h1>Benchmark Methodology</h1>
+      <p>Causal forward regime labels, anti-leakage scrubbing, method-type separation, and scoring formulas.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="posts/introducing-regimebench-open.html">Intro &amp; Design Post →</a>
+        <a class="btn" href="index.html">Leaderboard</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section prose">
+    <h2>1. Pipeline &amp; Anti-Contamination Barrier</h2>
+    <div class="figure-card">
+      <svg viewBox="0 0 880 125" width="100%" style="max-height:130px;">
+        <rect x="10" y="18" width="180" height="82" rx="8" fill="rgba(2,132,199,0.08)" stroke="#0284c7" />
+        <text x="100" y="48" fill="var(--text)" font-size="13" font-weight="700" text-anchor="middle">1. Public Feeds</text>
+        <text x="100" y="68" fill="var(--muted)" font-size="11" text-anchor="middle">Hyperliquid Native + HIP-3</text>
+        <text x="100" y="85" fill="var(--muted)" font-size="11" text-anchor="middle">Deribit DVOL + Macro Cal</text>
+
+        <line x1="190" y1="59" x2="230" y2="59" stroke="var(--accent)" stroke-width="2" />
+        <rect x="230" y="18" width="195" height="82" rx="8" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" />
+        <text x="327" y="48" fill="var(--text)" font-size="13" font-weight="700" text-anchor="middle">2. Causal Barrier</text>
+        <text x="327" y="68" fill="var(--muted)" font-size="11" text-anchor="middle">Replay-DeID (2000-01-01)</text>
+        <text x="327" y="85" fill="var(--muted)" font-size="11" text-anchor="middle">or Live-Commit (SHA-256)</text>
+
+        <line x1="425" y1="59" x2="465" y2="59" stroke="var(--accent)" stroke-width="2" />
+        <rect x="465" y="18" width="185" height="82" rx="8" fill="rgba(5,150,105,0.08)" stroke="#059669" />
+        <text x="557" y="48" fill="var(--text)" font-size="13" font-weight="700" text-anchor="middle">3. 5-State Physics</text>
+        <text x="557" y="68" fill="var(--muted)" font-size="11" text-anchor="middle">Past-Only Quantiles</text>
+        <text x="557" y="85" fill="var(--muted)" font-size="11" text-anchor="middle">4h Tactical + 24h Carry</text>
+
+        <line x1="650" y1="59" x2="690" y2="59" stroke="var(--accent)" stroke-width="2" />
+        <rect x="690" y="18" width="180" height="82" rx="8" fill="rgba(217,119,6,0.08)" stroke="#d97706" />
+        <text x="780" y="48" fill="var(--text)" font-size="13" font-weight="700" text-anchor="middle">4. Verified Scoring</text>
+        <text x="780" y="68" fill="var(--muted)" font-size="11" text-anchor="middle">BSS · ECE · CF · Coherence</text>
+        <text x="780" y="85" fill="var(--muted)" font-size="11" text-anchor="middle">Econ Utility · Pareto</text>
+      </svg>
+    </div>
+
+    <h2>2. Forward Physics Regimes (Top-to-Bottom Precedence)</h2>
+    <p>Evaluated deterministically once each forward horizon closes against trailing 180-window quantiles <code>&lt;= t0</code>:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Order</th><th>State</th><th>Physical Rule</th><th>Risk Action</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>STRESS_LIQUIDITY</code></td><td>Fwd RV &ge; Q85 OR max 1h step &ge; 3.0&sigma; OR liquidity dislocation</td><td>Cut gross leverage</td></tr>
+          <tr><td>2</td><td><code>QUIET_ILLIQUID</code></td><td>Fwd RV &lt; Q40 OR range &lt; 2&times; round-trip cost</td><td>Stand down / avoid bleed</td></tr>
+          <tr><td>3</td><td><code>DISPERSION_IDIO</code></td><td>Active vol AND dispersion &ge; Q75 AND sync &le; Q35</td><td>Select relative-value</td></tr>
+          <tr><td>4</td><td><code>TREND_ORDERLY</code></td><td>Active vol AND path efficiency &ge; Q67 AND VR &gt; 1.0</td><td>Deploy trend sleeve</td></tr>
+          <tr><td>5</td><td><code>RANGE_ACTIVE</code></td><td>Remaining active two-way market windows</td><td>Mean-reversion / MM</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Five-Horizon Architecture &amp; <code>RegimeBench-Micro</code></h2>
+    <p>In addition to the core <code>Replay-v1</code> swing suite (<code>4h</code> tactical and <code>24h</code> carry over <code>1h</code> bars), <strong>RegimeBench-Micro</strong> (<code>datasets/replay-micro-v1</code>) applies identical zero-leakage causal physics across sub-hour bars:</p>
+    <ul>
+      <li><strong><code>5m</code> (1m sub-bars &times; 5):</strong> Enforces <code>p95 &le; 200ms</code> execution SLA for market-making skew, child-order pacing, and toxicity circuit breakers.</li>
+      <li><strong><code>30m</code> (5m sub-bars &times; 6) &amp; <code>1h</code> (5m sub-bars &times; 12):</strong> Bridges fast intraday ML filters (<code>&le; 500ms</code>) with hourly TWAP/VWAP semantic overlays (<code>&le; 5,000ms</code>).</li>
+      <li><strong>6 Scale-Free Microstructure Features:</strong> <code>ofi_proxy_z</code>, <code>parkinson_vol_ratio</code>, <code>amihud_illiq_z</code>, <code>micro_jump_rate</code>, <code>spread_proxy_bps</code>, and bounded <code>toxicity_score</code> (plus live <code>l2Book</code> spread/imbalance snapshots).</li>
+      <li><strong>Session-Tiered HIP-3 Friction Sensitivity:</strong> Audits Economic Utility under both flat fees (<code>4 / 6 bps</code>) and session-tiered HIP-3 spreads (<code>6 bps</code> US RTH &middot; <code>10 bps</code> extended &middot; <code>18 bps</code> weekend closed).</li>
+      <li><strong>Execution Safety Pillars &amp; Inference Adapters:</strong> Tracks <strong>Latency SLA Pass Rate</strong>, <strong>Stress Early-Warning Recall</strong>, <strong>False Alarm Rate</strong>, <strong>Churn Ratio</strong>, <strong>Quote Protection (bps)</strong>, and weighted <strong>Micro Readiness (0&ndash;100)</strong> across HTTP APIs, CLIs, and local Apple Silicon endpoints (<code>--adapter mlx</code>).</li>
+    </ul>
+
+    <h2>4. Divisions &amp; Scoring Equations</h2>
+    <ul>
+      <li><strong>Models &amp; ML:</strong> <code>Non-LLM Baseline</code> &middot; <code>Non-LLM Algorithm</code> &middot; <code>Zero-Shot Model</code> &middot; <code>Fair-Prompt LLM</code> &middot; <code>Fine-Tuned / Distilled Model</code>.</li>
+      <li><strong>Agent / Harness:</strong> <code>Open Agent Harness</code> &middot; <code>Proprietary Harness</code>.</li>
+    </ul>
+    <pre>Regime Index    = clip(50 + 100 * (1 - Brier_model / Brier_session_climatology), 0, 100)
+Composite       = mean(Index across active suite slices)
+Track Floor     = min(Index across all suite slices)
+Micro Readiness = 0.40*Index + 0.25*SLA_Pass% + 0.20*Stress_Recall% + 0.15*(100 - FalseAlarm%)</pre>
+    <p class="muted" style="font-size:13.5px;margin-top:12px;">
+      <strong>Note on 4h vs 24h Transition Base Rates:</strong> Because <code>Replay-v1</code> steps every <code>4h</code>, non-overlapping <code>4h</code> windows transition empirically <code>~55&ndash;64%</code> of the time on <code>test</code> whereas 20h-overlapping <code>24h</code> windows transition <code>~16&ndash;20%</code> of the time. Well-calibrated empirical models (<code>Session Climatology</code>, <code>Walk-Forward GBDT</code>, <code>Open Hybrid Harness</code>) therefore output lower raw <code>24h</code> transition hazard than <code>4h</code> under the frozen <code>v1</code> Pillar-5 check (<code>Coherence ~49&ndash;50</code>). <code>v0.4</code> will report an overlap-normalized excess-hazard diagnostic alongside the frozen <code>v1</code> metric.
+    </p>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="nav.js"></script>
+</body>
+</html>
